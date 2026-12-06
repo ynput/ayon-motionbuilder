@@ -1,4 +1,4 @@
-from ayon_core.pipeline import load, get_representation_path
+from ayon_core.pipeline import load
 from ayon_motionbuilder.api.pipeline import containerise
 from ayon_motionbuilder.api.lib import (
     unique_namespace, imprint, get_node_by_name
@@ -45,7 +45,7 @@ class PointCacheLoader(load.LoaderPlugin):
         app = FBApplication()
         repre_entity = context["representation"]
         namespace = container["namespace"]
-        path = get_representation_path(repre_entity)
+        path = self.filepath_from_context(context)
         loadOptions = FBFbxOptions(True)
         namespace_list = FBStringList(namespace)
         loadOptions.SetMultiLoadNamespaceList(namespace_list)
