@@ -3,6 +3,7 @@ from ayon_core.lib import BoolDef
 from ayon_core.pipeline import (
     CreatedInstance,
     Creator,
+    CreatorError,
     AYON_INSTANCE_ID,
     AVALON_INSTANCE_ID,
 )
@@ -42,9 +43,14 @@ class MotionBuilderCreatorBase(object):
 
     def create_node(self, product_name):
         container_node = get_node_by_name(product_name)
-        if not container_node:
+        if container_node is None:
             container_node = FBSet(product_name)
-            return container_node.Name
+        elif container_node.PropertyList.Find("instances") is not None:
+            raise CreatorError(
+                f"An instance named '{product_name}' already exists in"
+                " the scene. Use a different variant."
+            )
+        return container_node.Name
 
 
 class MotionBuilderCreator(Creator, MotionBuilderCreatorBase):
