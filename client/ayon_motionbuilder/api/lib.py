@@ -99,9 +99,9 @@ def lsattr(
         if not instances_param:
             continue
         parsed_data = load_data_from_parameter(instances_param)
-        if value and parsed_data.get(attr) == value:
-            nodes.append(obj_sets)
-        elif parsed_data.get(attr):
+        if attr not in parsed_data:
+            continue
+        if value is None or parsed_data[attr] == value:
             nodes.append(obj_sets)
     return nodes
 
