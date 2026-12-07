@@ -10,7 +10,6 @@ import pyblish.api
 from ayon_core.pipeline import (
     register_creator_plugin_path,
     register_loader_plugin_path,
-    AVALON_CONTAINER_ID,
     AYON_CONTAINER_ID,
 )
 from ayon_motionbuilder import MOTION_BUILDER_ADDON_ROOT
@@ -117,7 +116,7 @@ def parse_container(container):
     data = lib.read(container)
 
     # Backwards compatibility pre-schemas for containers
-    data["schema"] = data.get("schema", "openpype:container-3.0")
+    data["schema"] = data.get("schema", "ayon:container-3.0")
 
     # Append transient data
     data["objectName"] = container.Name
@@ -139,8 +138,8 @@ def ls():
 def containerise(name: str, context, objects, namespace=None, loader=None,
                  suffix="_CON"):
     data = {
-        "schema": "openpype:container-2.0",
-        "id": AVALON_CONTAINER_ID or AYON_CONTAINER_ID,
+        "schema": "ayon:container-3.0",
+        "id": AYON_CONTAINER_ID,
         "name": name,
         "namespace": namespace or "",
         "loader": loader,
