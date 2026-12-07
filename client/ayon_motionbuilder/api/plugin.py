@@ -42,12 +42,15 @@ class MotionBuilderCreatorBase(object):
                     "mbuilder_cached_instances"][creator_id].append(i.Name)
 
     def create_node(self, product_name):
-        if get_node_by_name(product_name):
+        container_node = get_node_by_name(product_name)
+        if container_node is None:
+            return FBSet(product_name).Name
+        if container_node.PropertyList.Find("instances") is not None:
             raise CreatorError(
-                f"A set named '{product_name}' already exists in the scene."
-                " Rename or delete that set, or use another variant."
+                f"An instance named '{product_name}' already exists in"
+                " the scene. Use a different variant."
             )
-        return FBSet(product_name).Name
+        return container_node.Name
 
 
 class MotionBuilderCreator(Creator, MotionBuilderCreatorBase):
