@@ -44,8 +44,8 @@ class MotionBuilderCreatorBase(object):
     def create_node(self, product_name):
         container_node = get_node_by_name(product_name)
         if container_node is None:
-            container_node = FBSet(product_name)
-        elif container_node.PropertyList.Find("instances") is not None:
+            return FBSet(product_name).Name
+        if container_node.PropertyList.Find("instances") is not None:
             raise CreatorError(
                 f"An instance named '{product_name}' already exists in"
                 " the scene. Use a different variant."

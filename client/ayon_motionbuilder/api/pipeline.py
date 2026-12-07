@@ -87,11 +87,12 @@ class MotionBuilderHost(HostBase, IWorkfileHost, ILoadHost, IPublishHost):
 
 
     def update_context_data(self, data, changes):
-        for context in FBSystem().Scene.PropertyList:
-            if context.GetName() in {"AyonContext"}:
-                context.Data = json.dumps(data)
-            else:
-                self.create_context_node()
+        property_list = FBSystem().Scene.PropertyList
+        context = property_list.Find("AyonContext")
+        if context is None:
+            self.create_context_node()
+            context = property_list.Find("AyonContext")
+        context.Data = json.dumps(data)
 
     def get_context_data(self):
         ayon_context = "{}"
